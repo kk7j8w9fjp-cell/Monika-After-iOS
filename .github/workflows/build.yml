@@ -1,9 +1,3 @@
-
-      - name: Check MetalANGLE architecture
-        run: |
-          find renpy xcode -name MetalANGLE -type f -print
-          find renpy xcode -name MetalANGLE -type f -exec lipo -info {} \;
-
 name: Build iOS app
 
 on:
