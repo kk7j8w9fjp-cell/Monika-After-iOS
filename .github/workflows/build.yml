@@ -305,6 +305,10 @@ jobs:
           # For the Monika Sync submod: iOS asks before letting the app
           # talk to other devices on your Wi-Fi.
           /usr/libexec/PlistBuddy -c "Add :NSLocalNetworkUsageDescription string Monika uses your Wi-Fi to sync with Monika After Story on your PC." "$plist"
+     - name: Check MetalANGLE architecture
+        run: |
+          find renpy xcode -name MetalANGLE -type f -print
+          find renpy xcode -name MetalANGLE -type f -exec lipo -info {} \;
 
       - name: Build
         run: |
